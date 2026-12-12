@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUIDDRE — 一个人的软件栈</title>
+<link rel="icon" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JRXDbR5ryoFprbxwCY0c23k3n4o">
+<meta name="description" content="Quiddre 全部项目：Windows 工具、适老桌面、电视系统、Quiddre OS 系统镜像。全部开源，MIT 许可。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --ink:#0a0a0a; --ink-2:#3d3d3d; --ink-3:#7a7a7a;
+  --line:#e3e3e3; --line-2:#efefef;
+  --paper:#ffffff; --paper-2:#fafafa; --paper-3:#f4f4f4;
+  --r:14px;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  --mono:"SF Mono",ui-monospace,"Cascadia Mono","Consolas",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ---------- 顶栏 ---------- */
+.bar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.88);backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand img{width:25px;height:25px;object-fit:contain;mix-blend-mode:multiply}
+.brand span{font-size:12.5px;font-weight:700;letter-spacing:.16em}
+.tabs{display:flex;gap:4px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-size:13px;color:var(--ink-2);padding:7px 13px;border-radius:8px;white-space:nowrap;transition:.15s;cursor:pointer;border:1px solid transparent}
+.tab:hover{color:var(--ink);background:var(--paper-3)}
+.tab[data-active="1"]{color:#fff;background:var(--ink);border-color:var(--ink)}
+.tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+#q{width:150px;height:32px;border:1px solid var(--line);border-radius:999px;padding:0 13px;font-family:var(--sans);font-size:12.5px;background:var(--paper-2);outline:none;transition:.18s}
+#q:focus{background:#fff;border-color:var(--ink);width:180px}
+.accel{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);font-family:var(--sans);font-size:12px;color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:.16s}
+.accel:hover{border-color:var(--ink)}
+.accel[data-on="1"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- 页头 ---------- */
+.hero{max-width:1180px;margin:0 auto;padding:60px 24px 10px}
+.hero img.word{width:min(400px,60vw);mix-blend-mode:multiply}
+.hero h1{margin-top:32px;font-size:clamp(19px,2.5vw,28px);font-weight:700;letter-spacing:-.01em;line-height:1.4;max-width:800px}
+.hero p.lead{margin-top:15px;max-width:680px;color:var(--ink-2);font-size:14px}
+.stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.stat span.n{display:block;font-size:23px;font-weight:700;letter-spacing:-.02em}
+.stat span.l{display:block;font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;margin-top:3px}
+
+/* ---------- 介绍 ---------- */
+.about{max-width:1180px;margin:0 auto;padding:44px 24px 0}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:clamp(0px,10px,10px)}
+.about-cell{padding:24px 24px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.about-cell h3{font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:9px}
+.about-cell p{font-size:13px;color:var(--ink-2);line-height:1.7}
+
+/* ---------- 分区 ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:52px 0 18px;border-top:1px solid var(--line);margin-top:36px;flex-wrap:wrap}
+.sec-head h2{font-size:16.5px;font-weight:700}
+.sec-head p.sub{font-size:12.5px;color:var(--ink-3);margin-top:5px;max-width:640px;line-height:1.6}
+.sec-head .note{font-size:11.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.04em}
+
+/* ---------- 卡片 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:20px 20px 16px;display:flex;flex-direction:column;transition:.2s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card.hide{display:none}
+.c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.plat{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--ink-3);border:1px solid var(--line-2);border-radius:5px;padding:3px 7px}
+.ver{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.card h3{font-size:16.5px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3 .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#fff;background:var(--ink);padding:2px 6px;border-radius:4px;font-weight:500}
+.card p.d{color:var(--ink-2);font-size:13px;line-height:1.62;margin:7px 0 16px;flex:1 1 auto}
+.dls{display:flex;flex-direction:column;gap:7px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:9px;padding:9px 13px;font-size:12.5px;transition:.16s}
+.btn:hover{opacity:.84}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);opacity:1}
+.btn .fn{font-family:var(--mono);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn .sz{font-family:var(--mono);font-size:11px;opacity:.62;flex:0 0 auto}
+.foot-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line-2);font-size:12px;color:var(--ink-3)}
+.foot-row a:hover{color:var(--ink);text-decoration:underline}
+
+/* 主页速览卡：不可下载，点击进标签页 */
+.peek{cursor:pointer;padding:16px 17px 14px;border-radius:12px}
+.peek .c-top{margin-bottom:9px}
+.peek h3{font-size:15px}
+.peek p.d{font-size:12.5px;margin:6px 0 12px;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.peek .go{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);padding-top:11px;border-top:1px solid var(--line-2)}
+.peek .go b{font-weight:400;color:var(--ink-2)}
+
+/* ---------- ISO ---------- */
+.iso-block{border:1px solid var(--ink);border-radius:18px;padding:26px 26px 22px;background:var(--paper-2);margin-top:4px}
+.iso-block h3{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.iso-block p.t{color:var(--ink-2);font-size:13.5px;margin-top:8px;max-width:780px}
+.iso-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-top:20px}
+.iso-item{border:1px solid var(--line);border-radius:12px;background:#fff;padding:18px}
+.iso-item h4{font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.iso-item h4 span.meta{font-family:var(--mono);font-size:11px;color:var(--ink-3);font-weight:400}
+.iso-item p{font-size:12.8px;color:var(--ink-2);margin-top:6px}
+.cmd{margin-top:12px;background:var(--ink);color:#e9e9e9;border-radius:9px;padding:12px 13px;font-family:var(--mono);font-size:11.5px;line-height:1.6;overflow-x:auto;white-space:pre;position:relative}
+.copy{position:absolute;top:7px;right:7px;border:1px solid rgba(255,255,255,.24);background:transparent;color:#b9b9b9;border-radius:5px;font-family:var(--mono);font-size:10px;padding:2px 7px;cursor:pointer;transition:.15s}
+.copy:hover{color:#fff;border-color:#fff}
+.hash{margin-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);word-break:break-all;line-height:1.6}
+.mini-dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.mini-dl a{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:7px;padding:6px 10px;background:#fff;transition:.15s}
+.mini-dl a:hover{border-color:var(--ink);background:var(--paper-3)}
+
+/* ---------- 在线 ---------- */
+.try-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:14px}
+.try{border:1px solid var(--line);border-radius:12px;padding:17px 18px;background:#fff;transition:.18s;display:block}
+.try:hover{border-color:var(--ink);background:var(--paper-2)}
+.try h4{font-size:14.5px;font-weight:700}
+.try p{font-size:12.5px;color:var(--ink-2);margin-top:5px}
+.try span.go2{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+
+/* ---------- 视图切换 ---------- */
+.view{display:none}
+.view[data-on="1"]{display:block}
+
+/* ---------- 页脚 ---------- */
+.foot{border-top:1px solid var(--line);background:var(--paper-2)}
+.foot-in{max-width:1180px;margin:0 auto;padding:34px 24px 44px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot-in p{font-size:12.5px;color:var(--ink-3);max-width:540px;line-height:1.75}
+.foot-in .lnk{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.foot-in .lnk a{font-size:12.5px;color:var(--ink-2);border-bottom:1px solid var(--line);padding-bottom:1px}
+.foot-in .lnk a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.sync{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.3}
+
+@media(max-width:860px){
+  .bar-in{gap:12px;padding:0 16px}
+  .tabs{gap:2px}
+  .tab{padding:6px 10px;font-size:12.5px}
+  #q{display:none}
+  .hero{padding:38px 18px 8px}
+  .hero img.word{width:min(300px,72vw)}
+  .about{padding:32px 18px 0}
+  .wrap{padding:0 18px 60px}
+  .stats{gap:24px}
+  .grid{grid-template-columns:1fr}
+  .iso-block{padding:20px 16px}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#/home">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JRXDbR5ryoFprbxwCY0c23k3n4o" alt="QUIDDRE">
+      <span>QUIDDRE</span>
+    </a>
+    <nav class="tabs" id="tabs">
+      <a class="tab" data-v="home" href="#/home">主页</a>
+      <a class="tab" data-v="os" href="#/os">OS</a>
+      <a class="tab" data-v="desktop" href="#/desktop">电脑端</a>
+      <a class="tab" data-v="phone" href="#/phone">手机端</a>
+      <a class="tab" data-v="tv" href="#/tv">电视平板</a>
+      <a class="tab" data-v="online" href="#/online">在线试用</a>
+    </nav>
+    <div class="tools">
+      <input id="q" type="search" placeholder="搜索项目">
+      <button class="accel" id="accel" data-on="1">加速 开</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 主页 ================= -->
+<div class="view" data-view="home" data-on="1">
+
+  <section class="hero">
+    <img class="word" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JRXDbR5ryoFprbxwCY0c23k3n4o" alt="QUIDDRE 标志">
+    <h1>一个人的软件栈。从几 MB 的 Windows 小工具，到一整套自己编译的操作系统。</h1>
+    <p class="lead">这里是 Quiddre 全部项目的总入口。主页先把家底摊开给你看——每个项目是什么、跑在哪个平台、现在什么版本。真要下载，点进对应的标签页。</p>
+    <div class="stats">
+      <div class="stat"><span class="n" id="st-repo">24</span><span class="l">个仓库</span></div>
+      <div class="stat"><span class="n" id="st-proj">24</span><span class="l">个项目</span></div>
+      <div class="stat"><span class="n">6</span><span class="l">个平台</span></div>
+      <div class="stat"><span class="n" id="st-dl">—</span><span class="l">附件下载次数</span></div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-grid">
+      <div class="about-cell">
+        <h3>是什么</h3>
+        <p>Quiddre 不是一家公司，是我一个人从 2025 年做起来的一堆项目的合集。没有商店，没有账号，没有广告，也没有埋在设置里的小开关。</p>
+      </div>
+      <div class="about-cell">
+        <h3>为什么做</h3>
+        <p>起手是两件事：Windows 上那些重复的手工活该有工具替我干；家里老人不识字，手机上的图标和字她认不得，得有一套能用的桌面。</p>
+      </div>
+      <div class="about-cell">
+        <h3>怎么发的</h3>
+        <p>每个包自己编译、自己签名、自己传 GitHub Release。安卓包共用同一把密钥，所以同一个应用的旧版能直接覆盖升级，不用卸载重装。</p>
+      </div>
+      <div class="about-cell">
+        <h3>开源</h3>
+        <p>源码全部公开在 GitHub，MIT 许可，拿去改拿去用都行。成品包和源码是两个入口，两个都给。</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>全部项目</h2>
+        <p class="sub">主页只做陈列，按钮不在这里。要看具体安装包、体积、校验值，点卡片进对应的标签页。</p>
+      </div>
+      <span class="sync"><span class="dot" id="sync-dot"></span><span id="sync-txt">正在同步 GitHub</span></span>
+    </div>
+    <div class="grid" id="grid-home"></div>
+  </main>
+</div>
+
+<!-- ================= OS ================= -->
+<div class="view" data-view="os">
+  <main class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Quiddre OS</h2>
+        <p class="sub">两个分支同一套壳：桌面版基于 Linux Mint，命令行版基于 Debian。都带自定义的中央光环桌面与终端。安卓侧另有 Old OS、TV OS、Tab OS、Watch 四条线，在手机端和电视平板标签页里。</p>
+      </div>
+      <span class="note">ISO · 写盘启动</span>
+    </div>
+
+    <div class="iso-block">
+      <h3>Quiddre OS 1.0</h3>
+      <p class="t">桌面版 3.16 GB，超过 GitHub 单文件 2 GB 的硬上限，所以切成两卷。下载后必须合并成一个 ISO 再写盘，否则装到一半会断。</p>
+      <div class="iso-grid">
+        <div class="iso-item">
+          <h4>桌面版<span class="meta">3.16 GB · 2 卷</span></h4>
+          <p>BIOS / UEFI 双引导，装完是完整的 Mint 桌面加 Quiddre 壳。</p>
+          <div class="cmd" id="cmd-win">copy /b QuiddreOS-1.0-Desktop.iso.000+QuiddreOS-1.0-Desktop.iso.001 QuiddreOS-1.0-Desktop.iso<button class="copy" data-t="cmd-win">复制</button></div>
+          <div class="cmd" id="cmd-nix">cat QuiddreOS-1.0-Desktop.iso.000 QuiddreOS-1.0-Desktop.iso.001 &gt; QuiddreOS-1.0-Desktop.iso<button class="copy" data-t="cmd-nix">复制</button></div>
+          <div class="hash">合并后 SHA256：0bb5fce7350b4ecd34420540b5384ef8b721c2e3bc46a8b7a97f8994ebab0e94</div>
+          <div class="mini-dl" data-iso="desktop"></div>
+        </div>
+        <div class="iso-item">
+          <h4>命令行版<span class="meta">2.10 GB</span></h4>
+          <p>单文件直接写盘，开机进 tty，自动登录 quiddre 用户。</p>
+          <div class="hash">SHA256：fe1069a19a67659c9d62106c252af1b6893ef3a64a8a62216e99e31fa4d25b69</div>
+          <div class="mini-dl" data-iso="cli"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head" style="padding-top:40px">
+      <div><h2>镜像源码</h2><p class="sub">系统本体是 AOSP 与 Mint 定制层的重建工程，暂时只有源码，没有现成镜像。</p></div>
+      <span class="note">SOURCE</span>
+    </div>
+    <div class="grid" id="grid-os"></div>
+  </main>
+</div>
+
+<!-- ================= 电脑端 ================= -->
+<div class="view" data-view="desktop">
+  <main class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>电脑端</h2>
+        <p class="sub">Windows 侧基本是免安装的单文件 exe，双击就跑，不写注册表。少数几个需要装运行时或走安装包，按钮上写清楚了。</p>
+      </div>
+      <span class="note">WINDOWS · LINUX</span>
+    </div>
+    <div class="grid" id="grid-desktop"></div>
+  </main>
+</div>
+
+<!-- ================= 手机端 ================= -->
+<div class="view" data-view="phone">
+  <main class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>手机端</h2>
+        <p class="sub">安卓 8.0 及以上可直接装。部分包体积只有几十 KB，是因为界面在 WebView 里，主体是 HTML 不是原生控件。</p>
+      </div>
+      <span class="note">ANDROID 8.0+</span>
+    </div>
+    <div class="grid" id="grid-phone"></div>
+  </main>
+</div>
+
+<!-- ================= 电视平板 ================= -->
+<div class="view" data-view="tv">
+  <main class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>电视与平板</h2>
+        <p class="sub">这些包按遥控器方向键和横屏布局做的，装在电视盒子上要手动允许安装未知来源。平板线针对 Android 3.0 的老机器。</p>
+      </div>
+      <span class="note">TV · TABLET</span>
+    </div>
+    <div class="grid" id="grid-tv"></div>
+  </main>
+</div>
+
+<!-- ================= 在线试用 ================= -->
+<div class="view" data-view="online">
+  <main class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>在线试用</h2>
+        <p class="sub">不用装，开浏览器就能用。两个网页版工具，外加两个桌面系统的可交互原型。</p>
+      </div>
+      <span class="note">BROWSER</span>
+    </div>
+    <div class="try-grid" id="grid-online"></div>
+  </main>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p>Quiddre 是个人项目集合。安装包都出自同一套构建流程，安卓包共用一把签名密钥，所以旧版能直接覆盖升级。Windows 版多为免安装绿色包，Linux 版给 deb 与 AppImage 两种。所有源码在 GitHub，MIT 许可。</p>
+    <div class="lnk">
+      <a href="https://github.com/lzm-Python" target="_blank" rel="noopener">GitHub 主页</a>
+      <a href="https://github.com/lzm-Python?tab=repositories" target="_blank" rel="noopener">全部仓库</a>
+      <a href="#/home">回到主页</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================== 项目清单 ==================
+   tag / file 为静态快照；加载后向 GitHub 取真实体积与版本覆盖。 */
+const OWNER = 'lzm-Python';
+
+const P = [
+  /* ---------- OS ---------- */
+  {g:'os', plat:'SOURCE', repo:'QuiddreOS', tag:'', name:'QuiddreOS 镜像源码',
+   desc:'Quiddre OS 的重建工程。AOSP 派生加 Mint 定制层，含桌面壳、终端、默认浏览器三部分。',
+   assets:[], tagline:'源码'},
+
+  /* ---------- 电脑端 ---------- */
+  {g:'desktop', plat:'WINDOWS', repo:'QuiddreVideo', tag:'v1.2.0', name:'Quiddre Video',
+   desc:'Windows 剪辑软件。C# WPF + FFmpeg，本地跑语音转字幕、静音删除、镜头切分、离线配音。',
+   assets:[{label:'轻量版 zip', file:'QuiddreVideo-1.2-mini-win-x64.zip', size:20269606, main:1, hint:'需 .NET 8 运行时'}],
+   tagline:'剪辑'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-shield', tag:'v1.5.5', name:'Quiddre Shield',
+   desc:'磁盘清理、开机自启守卫、重复文件查重、微信记录搬到 D 盘、PATH 体检与修复。',
+   assets:[{label:'单文件 exe', file:'Quiddre-Shield-1.5.5.exe', size:219136, main:1, hint:'免安装'}],
+   tagline:'维护'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-unzip', tag:'v1.2.0', name:'Quiddre Unzip',
+   desc:'免安装解压工具，支持 50 多种格式，内置 APK 应用信息解析。',
+   assets:[{label:'单文件 exe', file:'Quiddre-Unzip-1.2.0.exe', size:51192715, main:1, hint:'免安装'},
+           {label:'用法说明', file:'USAGE.txt', size:1828}],
+   tagline:'工具'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'QuiddreFlash', tag:'v1.0.0', name:'Quiddre Flash',
+   desc:'iOS 与三星设备识别。PySide6 单文件，走 SetupAPI 枚举 USB 节点，按 VID/PID 判模式。',
+   assets:[{label:'桌面版 exe', file:'QuiddreFlash-Desktop-1.0.0.exe', size:25900696, main:1, hint:'24.7 MB'}],
+   tagline:'刷机'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'QuiddreFlashNative', tag:'v1.0.0', name:'Quiddre Flash 原生版',
+   desc:'同一套识别逻辑改成纯 C + Direct2D 自绘，体积只有桌面版的百分之一。',
+   assets:[{label:'单文件 exe', file:'QuiddreFlash.exe', size:277504, main:1, hint:'推荐'},
+           {label:'SHA256', file:'QuiddreFlash.exe.sha256', size:93}],
+   tagline:'刷机'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-qit', tag:'v1.0.0', name:'Quiddre QIT',
+   desc:'命令行工具集：解压、清理、系统信息。原生 C 编译，内嵌 7-Zip 独立模块。',
+   assets:[{label:'单文件 exe', file:'quiddreQIT.exe', size:727040, main:1, hint:'cmd 里跑'}],
+   tagline:'命令行'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-officer', tag:'v0.5.0', name:'Quiddre Officer',
+   desc:'纯 C 实现的 Windows 文档工作台。Win32 + GDI 自绘，不依赖任何运行时。',
+   assets:[{label:'单文件 exe', file:'QuiddreOfficer-0.5.0.exe', size:287105, main:1}],
+   tagline:'文档'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'codevideo', tag:'v1.0.0', name:'CodeVideo',
+   desc:'几行 Python 代码渲染成 MP4。自带 ffmpeg，不装环境也能跑。',
+   assets:[{label:'单文件 exe', file:'CodeVideo.exe', size:58556941, main:1},
+           {label:'便携 zip', file:'CodeVideo-portable-1.0.0-win64.zip', size:60286427}],
+   tagline:'视频'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'os-museum', tag:'v1.0.0', name:'os-museum',
+   desc:'世界操作系统全史博物馆。收录 100 件操作系统展品，按年代排成一条长廊。',
+   assets:[{label:'安装包 exe', file:'os-museum-1.0.0-win-setup.exe', size:81663736, main:1}],
+   tagline:'博物馆'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'yuexue', tag:'v1.1.0', name:'粤学 YueXue',
+   desc:'粤拼声母韵母、九声六调、会话词汇。学粤语的桌面练习工具。',
+   assets:[{label:'安装包 exe', file:'YueXue-1.1.0-setup.exe', size:79639976, main:1},
+           {label:'源码 zip', file:'YueXue-1.1.0-source.zip', size:1028524}],
+   tagline:'语言'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'agnes-update', tag:'pc-v4.0', name:'Agnes 工作台',
+   desc:'AI 三件套：出图、出片、出剧本。电脑版额外带剪辑与去水印。',
+   assets:[
+     {label:'安装版 exe', file:'AgnesWorkbench.Setup.4.0.0.exe', size:81721255, main:1},
+     {label:'绿色版 exe', file:'AgnesWorkbench.4.0.0.exe', size:81493536, hint:'免安装'},
+     {label:'安装版 32 位', file:'AgnesWorkbench.Setup.4.0.0-ia32.exe', size:63963946},
+     {label:'绿色版 32 位', file:'AgnesWorkbench.4.0.0-ia32.exe', size:63736730},
+     {label:'安装指导', file:'install-guide.txt', size:886}],
+   tagline:'AI'},
+
+  {g:'desktop', plat:'LINUX', repo:'quiddre-browser', tag:'v0.1.0', name:'Quiddre Browser',
+   desc:'基于 Chromium 的浏览器外壳，为 Quiddre OS 做默认浏览器。标签进程隔离，无痕分区。',
+   assets:[{label:'deb 包', file:'QuiddreBrowser-0.1.0-amd64.deb', size:101325044, main:1},
+           {label:'AppImage', file:'QuiddreBrowser-0.1.0-x86_64.AppImage', size:125983249}],
+   tagline:'浏览器'},
+
+  {g:'desktop', plat:'LINUX', repo:'agnes-update', tag:'pc-v4.0', name:'Agnes 工作台 · Linux',
+   desc:'同一个 Agnes 电脑版，Linux 侧打 deb 与 tar.gz 两种。',
+   assets:[{label:'deb 包', file:'agnes-workbench_4.0.0_amd64.deb', size:75147854, main:1},
+           {label:'tar.gz', file:'agnes-workbench-4.0.0.tar.gz', size:102452011}],
+   tagline:'AI'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'apkstart', tag:'', name:'ApkStart',
+   desc:'在 Windows 上直接跑安卓应用，安装包内置安卓运行时，不需要联网下载。目前只有代码。',
+   assets:[], tagline:'安卓运行'},
+
+  /* ---------- 手机端 ---------- */
+  {g:'phone', plat:'ANDROID', repo:'agnes-update', tag:'v4.9', name:'Agnes 工作台',
+   desc:'手机上出图、出片、写分镜。内置多家模型引擎切换，风格库 60 种，带自动更新。',
+   assets:[{label:'APK', file:'AgnesVideo.apk', size:58414, main:1, hint:'4.9'}],
+   tagline:'AI'},
+
+  {g:'phone', plat:'ANDROID', repo:'quiddre-old-os', tag:'v1.0.0', name:'Quiddre Old OS',
+   desc:'给不识字老人用的桌面。大色块图标，长按语音报名字，红色求助键 5 秒倒计时自动拨号并发短信。',
+   assets:[{label:'APK', file:'QuiddreOldOS-1.0.apk', size:55514, main:1, hint:'Android 8.0+'}],
+   tagline:'适老'},
+
+  {g:'phone', plat:'ANDROID', repo:'quiddre-game', tag:'v1.0.0', name:'Quiddre Game',
+   desc:'离线小游戏盒子，四款自创玩法：旧我、护道、系绳、断尾。无广告无内购。',
+   assets:[{label:'APK', file:'QuiddreGame-1.0.0.apk', size:33800, main:1, hint:'离线可玩'}],
+   tagline:'游戏'},
+
+  {g:'phone', plat:'ANDROID', repo:'quiddre-watch', tag:'v1.2.0', name:'Quiddre Watch',
+   desc:'安卓手表 Web 系统外壳。界面按屏幕形状自动裁切与补边。',
+   assets:[{label:'APK', file:'QuiddreWatch-1.2.0.apk', size:25321, main:1}],
+   tagline:'手表'},
+
+  /* ---------- 电视平板 ---------- */
+  {g:'tv', plat:'TV', repo:'quiddre-tv-os', tag:'v4.0.0', name:'Quiddre TV OS',
+   desc:'Apple TV 风格的电视桌面。遥控器方向键导航，自带壁纸面板与自动轮换。',
+   assets:[{label:'APK', file:'QuiddreTV-4.0.0.apk', size:12462180, main:1, hint:'电视盒子'}],
+   tagline:'TV'},
+
+  {g:'tv', plat:'TV', repo:'quiddre-shop', tag:'v1.0.0', name:'QUIDDRE SHOP',
+   desc:'电视端应用商店外壳，适配 RK3128 / Android 7.1.2。纯界面，数据需另配 bridge 服务。',
+   assets:[{label:'APK', file:'QuiddreShop-1.0.0.apk', size:25208, main:1}],
+   tagline:'TV'},
+
+  {g:'tv', plat:'TABLET', repo:'QuiddreTabOS', tag:'v1.0.0', name:'Quiddre Tab OS',
+   desc:'面向 Android 3.0 的平板系统外壳，打包成原生 APK。',
+   assets:[{label:'APK', file:'QuiddreTabOS-1.0.apk', size:37661, main:1}],
+   tagline:'平板'},
+
+  /* ---------- 在线 ---------- */
+  {g:'online', plat:'WEB', repo:'QuiddreVideoWeb', name:'Quiddre Video 网页版',
+   desc:'浏览器里直接剪片，不用装任何东西。', url:'https://lzm-python.github.io/QuiddreVideoWeb/'},
+  {g:'online', plat:'WEB', repo:'QuiddreFlashWeb', name:'Quiddre Flash 网页版',
+   desc:'纯静态页 + WebUSB 直连，插上设备就能识别。', url:'https://github.com/lzm-Python/QuiddreFlashWeb'},
+  {g:'online', plat:'PROTO', name:'Quiddre OS 桌面原型',
+   desc:'可交互的桌面演示：中央光环、拱形 Dock、可拖拽窗口、内置终端。',
+   url:'https://4mn1wxx292gse.doubao.link/app/app_17kb0kg6dc2'},
+  {g:'online', plat:'PROTO', name:'Quiddre Old OS 原型',
+   desc:'适老桌面的全屏交互演示，含求助倒计时与家人设置。',
+   url:'https://4mn1wxx292gse.doubao.link/app/app_17kemyakjzx'},
+];
+
+const GROUPS = {home:'', os:'OS', desktop:'电脑端', phone:'手机端', tv:'电视平板', online:'在线试用'};
+
+/* ================== 工具函数 ================== */
+const GB = 1073741824, MB = 1048576, KB = 1024;
+function fmtSize(n){
+  if(!n) return '—';
+  if(n >= GB) return (n/GB).toFixed(2).replace(/\.?0+$/,'') + ' GB';
+  if(n >= MB) return (n/MB).toFixed(n/MB >= 10 ? 0 : 1).replace(/\.0$/,'') + ' MB';
+  return Math.max(1, Math.round(n/KB)) + ' KB';
+}
+function isAccel(){ return accel.dataset.on === '1'; }
+function dlUrl(repo, tag, file){
+  const base = 'https://github.com/' + OWNER + '/' + repo + '/releases/download/' + tag + '/' + file;
+  return isAccel() ? 'https://gh-proxy.com/' + base : base;
+}
+function repoUrl(repo){ return 'https://github.com/' + OWNER + '/' + repo; }
+function relUrl(repo){ return repoUrl(repo) + '/releases'; }
+
+/* ================== 卡片 ================== */
+function downloadCard(p){
+  const tagHtml = p.tagline ? `<span class="tag">${p.tagline}</span>` : '';
+  let btns;
+  if(p.assets.length === 0){
+    btns = `<div class="dls"><a class="btn ghost" href="${repoUrl(p.repo)}" target="_blank" rel="noopener"><span class="fn">暂无安装包 · 看源码</span><span class="sz">GITHUB</span></a></div>`;
+  } else {
+    btns = '<div class="dls">' + p.assets.map(a=>{
+      const cls = a.main ? 'btn' : 'btn ghost';
+      const right = a.hint ? a.hint : fmtSize(a.size);
+      return `<a class="${cls}" href="${dlUrl(p.repo, p.tag, a.file)}" target="_blank" rel="noopener"><span class="fn">${a.label}</span><span class="sz">${right}</span></a>`;
+    }).join('') + '</div>';
+  }
+  const ver = p.tag ? p.tag.replace(/^pc-/,'') : '源码';
+  return `<article class="card" data-g="${p.g}" data-key="${(p.name+' '+p.desc+' '+p.repo+' '+p.plat).toLowerCase()}">
+    <div class="c-top"><span class="plat">${p.plat}</span><span class="ver">${ver}</span></div>
+    <h3><span>${p.name}</span>${tagHtml}</h3>
+    <p class="d"><span>${p.desc}</span></p>
+    ${btns}
+    <div class="foot-row">
+      <a href="${repoUrl(p.repo)}" target="_blank" rel="noopener">源码</a>
+      ${p.tag ? `<a href="${relUrl(p.repo)}" target="_blank" rel="noopener">Release</a>` : ''}
+    </div>
+  </article>`;
+}
+
+function peekCard(p){
+  const target = p.g;
+  const ver = p.tag ? p.tag.replace(/^pc-/,'') : (p.g === 'online' ? '在线' : '源码');
+  return `<article class="card peek" data-g="${p.g}" data-go="${target}" data-key="${(p.name+' '+p.desc+' '+p.plat).toLowerCase()}">
+    <div class="c-top"><span class="plat">${p.plat}</span><span class="ver">${ver}</span></div>
+    <h3><span>${p.name}</span></h3>
+    <p class="d"><span>${p.desc}</span></p>
+    <div class="go"><span>${GROUPS[target]}</span><b>看下载 →</b></div>
+  </article>`;
+}
+
+/* ================== 渲染 ================== */
+function render(){
+  document.getElementById('grid-home').innerHTML = P.map(peekCard).join('');
+  ['os','desktop','phone','tv'].forEach(g=>{
+    document.getElementById('grid-' + g).innerHTML = P.filter(p=>p.g===g).map(downloadCard).join('');
+  });
+  document.getElementById('grid-online').innerHTML = P.filter(p=>p.g==='online').map(p=>
+    `<a class="try" href="${p.url}" target="_blank" rel="noopener">
+      <h4><span>${p.name}</span></h4>
+      <p><span>${p.desc}</span></p>
+      <span class="go2">打开 →</span>
+    </a>`).join('');
+  document.getElementById('st-proj').textContent = P.length;
+  document.getElementById('st-repo').textContent = new Set(P.map(p=>p.repo)).size;
+  isoButtons();
+  apply();
+}
+
+/* ================== ISO ================== */
+function isoButtons(){
+  const mk = (label, file)=>`<a href="${dlUrl('QuiddreOS','v1.0.0',file)}" target="_blank" rel="noopener">${label}</a>`;
+  const d = document.querySelector('[data-iso="desktop"]');
+  if(d) d.innerHTML = mk('第 1 卷 .000','QuiddreOS-1.0-Desktop.iso.000') + mk('第 2 卷 .001','QuiddreOS-1.0-Desktop.iso.001') + mk('校验值','SHA256SUMS.txt');
+  const c = document.querySelector('[data-iso="cli"]');
+  if(c) c.innerHTML = mk('下载 CLI.iso','QuiddreOS-1.0-CLI.iso') + mk('校验值','SHA256SUMS.txt');
+}
+
+/* ================== 视图路由 ================== */
+let VIEW = 'home', Q = '';
+function setView(v){
+  if(!GROUPS.hasOwnProperty(v)) v = 'home';
+  VIEW = v;
+  document.querySelectorAll('.view').forEach(el=>{
+    el.dataset.on = el.dataset.view === v ? '1' : '0';
+  });
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.dataset.active = t.dataset.v === v ? '1' : '0';
+  });
+  apply();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+function apply(){
+  const q = Q.toLowerCase();
+  document.querySelectorAll('.card').forEach(el=>{
+    const okG = (VIEW !== 'home') || true;
+    const okQ = !q || (el.dataset.key || '').indexOf(q) > -1;
+    el.classList.toggle('hide', !okQ);
+  });
+}
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', e=>{ e.preventDefault(); location.hash = '#/' + t.dataset.v; });
+});
+document.querySelector('#grid-home').addEventListener('click', e=>{
+  const c = e.target.closest('.peek');
+  if(c && c.dataset.go){ location.hash = '#/' + c.dataset.go; }
+});
+document.getElementById('q').addEventListener('input', e=>{
+  Q = e.target.value.trim();
+  apply();
+});
+
+/* ================== 复制命令 ================== */
+document.addEventListener('click', e=>{
+  const b = e.target.closest('.copy'); if(!b) return;
+  const src = document.getElementById(b.dataset.t);
+  const txt = src.textContent.replace(/复制$/,'').trim();
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>{
+    const old = b.textContent; b.textContent = '已复制';
+    setTimeout(()=>{ b.textContent = old; }, 1400);
+  });
+});
+
+/* ================== 加速通道 ================== */
+const accel = document.getElementById('accel');
+accel.dataset.on = localStorage.getItem('qd_accel') !== '0' ? '1' : '0';
+function accelLabel(){
+  const on = accel.dataset.on === '1';
+  accel.textContent = on ? '加速 开' : '加速 关';
+  accel.title = on ? '下载走 gh-proxy 镜像，国内更快' : '直连 GitHub';
+}
+accel.addEventListener('click', ()=>{
+  accel.dataset.on = accel.dataset.on === '1' ? '0' : '1';
+  localStorage.setItem('qd_accel', accel.dataset.on);
+  accelLabel(); render();
+});
+
+/* ================== 同步 GitHub ================== */
+const CACHE_KEY = 'qd_rel_cache_v2', TTL = 21600000;
+function loadCache(){
+  try{
+    const o = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if(!o || Date.now() - o.t > TTL) return null;
+    return o.d;
+  }catch(err){ return null; }
+}
+function saveCache(d){
+  try{ localStorage.setItem(CACHE_KEY, JSON.stringify({t:Date.now(), d:d})); }catch(err){}
+}
+async function sync(){
+  const txt = document.getElementById('sync-txt');
+  const dot = document.getElementById('sync-dot');
+  const cached = loadCache();
+  if(cached){ applyData(cached, '已同步 GitHub'); return; }
+  txt.textContent = '正在同步 GitHub';
+  const keys = [...new Set(P.filter(p=>p.tag).map(p=>p.repo + '@' + p.tag))];
+  const out = {};
+  await Promise.all(keys.map(async k=>{
+    const i = k.indexOf('@'), repo = k.slice(0,i), tag = k.slice(i+1);
+    try{
+      const r = await fetch('https://api.github.com/repos/' + OWNER + '/' + repo + '/releases/tags/' + tag,
+        {headers:{'Accept':'application/vnd.github+json'}});
+      if(!r.ok) throw 0;
+      const j = await r.json();
+      out[k] = j.assets.map(a=>({n:a.name, s:a.size, d:a.download_count}));
+    }catch(err){ out[k] = null; }
+  }));
+  applyData(out, '已同步 GitHub');
+  saveCache(out);
+}
+function applyData(map, msg){
+  let n = 0, dl = 0;
+  P.forEach(p=>{
+    if(!p.tag) return;
+    const list = map[p.repo + '@' + p.tag];
+    if(!list) return;
+    n++;
+    p.assets.forEach(a=>{
+      const hit = list.find(x=>x.n === a.file);
+      if(hit){ if(hit.s) a.size = hit.s; if(hit.d) dl += hit.d; }
+    });
+  });
+  const t = document.getElementById('sync-txt');
+  if(t) t.textContent = msg + (n ? ' · ' + n + ' 个版本' : '');
+  const s = document.getElementById('st-dl');
+  if(s) s.textContent = dl ? dl.toLocaleString() : '—';
+  render();
+}
+
+/* ================== 启动 ================== */
+render();
+accelLabel();
+(function(){
+  const h = location.hash.replace('#/','') || 'home';
+  setView(h);
+})();
+window.addEventListener('hashchange', ()=>{
+  setView(location.hash.replace('#/','') || 'home');
+});
+sync();
+</script>
+</body>
+</html>

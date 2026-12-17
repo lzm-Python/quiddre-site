@@ -63,6 +63,11 @@ img{display:block;max-width:100%}
 .sec-head h2{font-size:16.5px;font-weight:700}
 .sec-head p.sub{font-size:12.5px;color:var(--ink-3);margin-top:5px;max-width:640px;line-height:1.6}
 .sec-head .note{font-size:11.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.04em}
+.subhead{display:flex;align-items:baseline;gap:10px;margin:26px 0 13px}
+.subhead span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ink)}
+.subhead em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.linux-note{font-size:12.5px;color:var(--ink-2);margin:-4px 0 14px;max-width:760px;line-height:1.75}
+.linux-note a{border-bottom:1px solid var(--ink);padding-bottom:1px}
 
 /* ---------- 卡片 ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
@@ -224,7 +229,7 @@ img{display:block;max-width:100%}
     <div class="sec-head">
       <div>
         <h2>Quiddre OS</h2>
-        <p class="sub">两个分支同一套壳：桌面版基于 Linux Mint，命令行版基于 Debian。都带自定义的中央光环桌面与终端。安卓侧另有 Old OS、TV OS、Tab OS、Watch 四条线，在手机端和电视平板标签页里。</p>
+        <p class="sub">两个分支都是 Linux 发行版：桌面版基于 Linux Mint，命令行版基于 Debian。同一套壳，都带自定义的中央光环桌面与终端。安卓侧另有 Old OS、TV OS、Tab OS、Watch 四条线，在手机端和电视平板标签页里。</p>
       </div>
       <span class="note">ISO · 写盘启动</span>
     </div>
@@ -264,11 +269,17 @@ img{display:block;max-width:100%}
     <div class="sec-head">
       <div>
         <h2>电脑端</h2>
-        <p class="sub">Windows 侧基本是免安装的单文件 exe，双击就跑，不写注册表。少数几个需要装运行时或走安装包，按钮上写清楚了。</p>
+        <p class="sub">按系统分开列。Windows 侧基本是免安装的单文件 exe，双击就跑，不写注册表；Linux 侧给 deb 与 tar.gz / AppImage，可直接装或解压即用。</p>
       </div>
       <span class="note">WINDOWS · LINUX</span>
     </div>
-    <div class="grid" id="grid-desktop"></div>
+
+    <div class="subhead"><span>Windows</span><em id="cnt-win"></em></div>
+    <div class="grid" id="grid-win"></div>
+
+    <div class="subhead" style="margin-top:36px"><span>Linux</span><em id="cnt-linux"></em></div>
+    <p class="linux-note">Linux 侧目前两条线：Agnes 工作台（deb / tar.gz）与 Quiddre Browser（deb / AppImage）。其余桌面工具是纯 Win32/GDI 实现，没有 Linux 版本。想要整套 Linux 环境，直接装 Quiddre OS，见 <a href="#/os">OS 标签页</a>。</p>
+    <div class="grid" id="grid-linux"></div>
   </main>
 </div>
 
@@ -514,8 +525,9 @@ function downloadCard(p){
 function peekCard(p){
   const target = p.g;
   const ver = p.tag ? p.tag.replace(/^pc-/,'') : (p.g === 'online' ? '在线' : '源码');
+  const platTxt = (p.plats || [p.plat]).join(' · ');
   return `<article class="card peek" data-g="${p.g}" data-go="${target}" data-key="${(p.name+' '+p.desc+' '+p.plat).toLowerCase()}">
-    <div class="c-top"><span class="plat">${p.plat}</span><span class="ver">${ver}</span></div>
+    <div class="c-top"><span class="plat">${platTxt}</span><span class="ver">${ver}</span></div>
     <h3><span>${p.name}</span></h3>
     <p class="d"><span>${p.desc}</span></p>
     <div class="go"><span>${GROUPS[target]}</span><b>看下载 →</b></div>
@@ -524,8 +536,26 @@ function peekCard(p){
 
 /* ================== 渲染 ================== */
 function render(){
-  document.getElementById('grid-home').innerHTML = P.map(peekCard).join('');
-  ['os','desktop','phone','tv'].forEach(g=>{
+  const win = P.filter(p=>p.g==='desktop' && p.plat !== 'LINUX');
+  const lin = P.filter(p=>p.g==='desktop' && p.plat === 'LINUX');
+  document.getElementById('grid-win').innerHTML = win.map(downloadCard).join('');
+  document.getElementById('grid-linux').innerHTML = lin.map(downloadCard).join('');
+  const cw = document.getElementById('cnt-win'), cl = document.getElementById('cnt-linux');
+  if(cw) cw.textContent = win.length + ' 个';
+  if(cl) cl.textContent = lin.length + ' 个';
+
+  /* 主页速览：同名跨平台项目合并成一张卡 */
+  const seen = {}, homes = [];
+  P.forEach(p=>{
+    const stem = p.name.split(' · ')[0];
+    const key = p.g + '|' + stem;
+    if(seen[key]){ seen[key].plats.push(p.plat); return; }
+    const item = Object.assign({}, p, {plats:[p.plat]});
+    seen[key] = item; homes.push(item);
+  });
+  document.getElementById('grid-home').innerHTML = homes.map(peekCard).join('');
+
+  ['os','phone','tv'].forEach(g=>{
     document.getElementById('grid-' + g).innerHTML = P.filter(p=>p.g===g).map(downloadCard).join('');
   });
   document.getElementById('grid-online').innerHTML = P.filter(p=>p.g==='online').map(p=>

@@ -255,11 +255,13 @@ img{display:block;max-width:100%}
       </div>
     </div>
 
-    <div class="sec-head" style="padding-top:40px">
-      <div><h2>镜像源码</h2><p class="sub">系统本体是 AOSP 与 Mint 定制层的重建工程，暂时只有源码，没有现成镜像。</p></div>
-      <span class="note">SOURCE</span>
-    </div>
+    <div class="subhead" style="margin-top:40px"><span>0.1 / 0.2 历史镜像</span><em>Debian 13 精简 · 纯命令行 live</em></div>
+    <p class="linux-note">1.0 之前的两代。0.2 迭代到第六版才稳，全部保留，方便回退对比。</p>
     <div class="grid" id="grid-os"></div>
+
+    <div class="subhead" style="margin-top:38px"><span>QK 自研微内核</span><em>不基于 Linux</em></div>
+    <p class="linux-note">和上面两条线不是一个东西：QK 是 x86_64 上从零写的微内核，不用 Linux 一行代码。0.2 已经能启动进内核态桌面，整张镜像只有 4.3 MB。</p>
+    <div class="grid" id="grid-kernel"></div>
   </main>
 </div>
 
@@ -343,14 +345,28 @@ const OWNER = 'lzm-Python';
 
 const P = [
   /* ---------- OS ---------- */
-  {g:'os', plat:'SOURCE', repo:'QuiddreOS', tag:'', name:'QuiddreOS 镜像源码',
-   desc:'Quiddre OS 的重建工程。AOSP 派生加 Mint 定制层，含桌面壳、终端、默认浏览器三部分。',
-   assets:[], tagline:'源码'},
+  {g:'os', plat:'ISO ARCHIVE', repo:'QuiddreOS-Linux', tag:'archive-0.1-0.2-isos', name:'Quiddre OS 0.2（历史镜像）',
+   desc:'1.0 之前的两代：基于 Debian 13 精简的纯命令行 live 发行版。0.2 做到第 6 版稳定，同时是自研内核路线的预研起点。',
+   assets:[
+     {label:'0.2 第六版', file:'QuiddrePC-OS-0.2.v6.iso', size:1150156800, main:1, hint:'1.07 GB'},
+     {label:'0.2 第五版', file:'QuiddrePC-OS-0.2.v5.iso', size:1150156800},
+     {label:'0.2 第四版', file:'QuiddrePC-OS-0.2.v4.iso', size:1179910144},
+     {label:'0.2 第三版', file:'QuiddrePC-OS-0.2.v3.iso', size:1179910144},
+     {label:'0.2 第二版', file:'QuiddrePC-OS-0.2.v2.iso', size:1225523200},
+     {label:'0.1 内核镜像', file:'QuiddreKernel-0.1.iso', size:4413440}],
+   tagline:'0.x'},
+
+  {g:'os', plat:'MICROKERNEL', sub:'kernel', repo:'QuiddreOS-Kernel', tag:'qk-0.2-b3', name:'QK 自研微内核',
+   desc:'x86_64 上从零写的微内核，一行 Linux 代码都没用。0.2 第三批上了抢占式调度和内核态桌面，整张启动镜像 4.3 MB。',
+   assets:[
+     {label:'启动镜像 iso', file:'qk.iso', size:4550656, main:1, hint:'可引导'},
+     {label:'内核 ELF', file:'qk.elf', size:198432}],
+   tagline:'0.2'},
 
   /* ---------- 电脑端 ---------- */
-  {g:'desktop', plat:'WINDOWS', repo:'QuiddreVideo', tag:'v1.2.0', name:'Quiddre Video',
-   desc:'Windows 剪辑软件。C# WPF + FFmpeg，本地跑语音转字幕、静音删除、镜头切分、离线配音。',
-   assets:[{label:'轻量版 zip', file:'QuiddreVideo-1.2-mini-win-x64.zip', size:20269606, main:1, hint:'需 .NET 8 运行时'}],
+  {g:'desktop', plat:'WINDOWS', repo:'QuiddreVideo', tag:'v1.5.1', name:'Quiddre Video',
+   desc:'Windows 剪辑软件。C# WPF + FFmpeg，本地跑语音转字幕、静音删除、镜头切分、离线配音。1.5 起画布比例可切，竖屏也能剪。',
+   assets:[{label:'轻量版 zip', file:'QuiddreVideo-1.5.1-mini-win-x64.zip', size:20287352, main:1, hint:'需 .NET 8 运行时'}],
    tagline:'剪辑'},
 
   {g:'desktop', plat:'WINDOWS', repo:'quiddre-shield', tag:'v1.5.5', name:'Quiddre Shield',
@@ -358,10 +374,10 @@ const P = [
    assets:[{label:'单文件 exe', file:'Quiddre-Shield-1.5.5.exe', size:219136, main:1, hint:'免安装'}],
    tagline:'维护'},
 
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-unzip', tag:'v1.2.0', name:'Quiddre Unzip',
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-unzip', tag:'v1.4.0', name:'Quiddre Unzip',
    desc:'免安装解压工具，支持 50 多种格式，内置 APK 应用信息解析。',
-   assets:[{label:'单文件 exe', file:'Quiddre-Unzip-1.2.0.exe', size:51192715, main:1, hint:'免安装'},
-           {label:'用法说明', file:'USAGE.txt', size:1828}],
+   assets:[{label:'单文件 exe', file:'Quiddre-Unzip-1.4.0.exe', size:51213998, main:1, hint:'免安装'},
+           {label:'用法说明', file:'USAGE.txt', size:3669}],
    tagline:'工具'},
 
   {g:'desktop', plat:'WINDOWS', repo:'QuiddreFlash', tag:'v1.0.0', name:'Quiddre Flash',
@@ -380,10 +396,15 @@ const P = [
    assets:[{label:'单文件 exe', file:'quiddreQIT.exe', size:727040, main:1, hint:'cmd 里跑'}],
    tagline:'命令行'},
 
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-officer', tag:'v0.5.0', name:'Quiddre Officer',
-   desc:'纯 C 实现的 Windows 文档工作台。Win32 + GDI 自绘，不依赖任何运行时。',
-   assets:[{label:'单文件 exe', file:'QuiddreOfficer-0.5.0.exe', size:287105, main:1}],
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-officer', tag:'v0.8.0', name:'Quiddre Officer',
+   desc:'纯 C 写的文档工作台，排版内核是自己的：表格、内联图片、页眉页脚、分页都从零做，Win32 + GDI 自绘，不依赖运行时。',
+   assets:[{label:'单文件 exe', file:'QuiddreOfficer-0.8.0.exe', size:377163, main:1}],
    tagline:'文档'},
+
+  {g:'desktop', plat:'WINDOWS', repo:'bl-lang', tag:'v0.8.0', name:'B.L.',
+   desc:'一个 C99 写的小语言，带解释器与编译器两套后端。blc 除了 .bl 源码，还能直接吃 .c / .py / .js / .java。',
+   assets:[{label:'win64 zip', file:'BL-0.8.0-win64.zip', size:27068772, main:1}],
+   tagline:'语言'},
 
   {g:'desktop', plat:'WINDOWS', repo:'codevideo', tag:'v1.0.0', name:'CodeVideo',
    desc:'几行 Python 代码渲染成 MP4。自带 ffmpeg，不装环境也能跑。',
@@ -402,14 +423,14 @@ const P = [
            {label:'源码 zip', file:'YueXue-1.1.0-source.zip', size:1028524}],
    tagline:'语言'},
 
-  {g:'desktop', plat:'WINDOWS', repo:'agnes-update', tag:'pc-v4.0', name:'Agnes 工作台',
+  {g:'desktop', plat:'WINDOWS', repo:'agnes-update', tag:'pc-v5.0', name:'Agnes 工作台',
    desc:'AI 三件套：出图、出片、出剧本。电脑版额外带剪辑与去水印。',
    assets:[
-     {label:'安装版 exe', file:'AgnesWorkbench.Setup.4.0.0.exe', size:81721255, main:1},
-     {label:'绿色版 exe', file:'AgnesWorkbench.4.0.0.exe', size:81493536, hint:'免安装'},
-     {label:'安装版 32 位', file:'AgnesWorkbench.Setup.4.0.0-ia32.exe', size:63963946},
-     {label:'绿色版 32 位', file:'AgnesWorkbench.4.0.0-ia32.exe', size:63736730},
-     {label:'安装指导', file:'install-guide.txt', size:886}],
+     {label:'安装版 exe', file:'AgnesWorkbench.Setup.5.0.0.exe', size:81724745, main:1},
+     {label:'绿色版 exe', file:'AgnesWorkbench.5.0.0.exe', size:81497000, hint:'免安装'},
+     {label:'安装版 32 位', file:'AgnesWorkbench.Setup.5.0.0-ia32.exe', size:63967465},
+     {label:'绿色版 32 位', file:'AgnesWorkbench.5.0.0-ia32.exe', size:63740223},
+     {label:'安装指导', file:'install-guide.txt', size:2120}],
    tagline:'AI'},
 
   {g:'desktop', plat:'LINUX', repo:'quiddre-browser', tag:'v0.1.0', name:'Quiddre Browser',
@@ -418,10 +439,10 @@ const P = [
            {label:'AppImage', file:'QuiddreBrowser-0.1.0-x86_64.AppImage', size:125983249}],
    tagline:'浏览器'},
 
-  {g:'desktop', plat:'LINUX', repo:'agnes-update', tag:'pc-v4.0', name:'Agnes 工作台 · Linux',
+  {g:'desktop', plat:'LINUX', repo:'agnes-update', tag:'pc-v5.0', name:'Agnes 工作台 · Linux',
    desc:'同一个 Agnes 电脑版，Linux 侧打 deb 与 tar.gz 两种。',
-   assets:[{label:'deb 包', file:'agnes-workbench_4.0.0_amd64.deb', size:75147854, main:1},
-           {label:'tar.gz', file:'agnes-workbench-4.0.0.tar.gz', size:102452011}],
+   assets:[{label:'deb 包', file:'agnes-workbench_5.0.0_amd64.deb', size:74900522, main:1},
+           {label:'tar.gz', file:'agnes-workbench-5.0.0.tar.gz', size:102455739}],
    tagline:'AI'},
 
   {g:'desktop', plat:'WINDOWS', repo:'apkstart', tag:'', name:'ApkStart',
@@ -429,9 +450,9 @@ const P = [
    assets:[], tagline:'安卓运行'},
 
   /* ---------- 手机端 ---------- */
-  {g:'phone', plat:'ANDROID', repo:'agnes-update', tag:'v4.9', name:'Agnes 工作台',
+  {g:'phone', plat:'ANDROID', repo:'agnes-update', tag:'v5.0', name:'Agnes 工作台',
    desc:'手机上出图、出片、写分镜。内置多家模型引擎切换，风格库 60 种，带自动更新。',
-   assets:[{label:'APK', file:'AgnesVideo.apk', size:58414, main:1, hint:'4.9'}],
+   assets:[{label:'APK', file:'AgnesVideo.apk', size:66606, main:1, hint:'5.0'}],
    tagline:'AI'},
 
   {g:'phone', plat:'ANDROID', repo:'quiddre-old-os', tag:'v1.0.0', name:'Quiddre Old OS',
@@ -555,7 +576,12 @@ function render(){
   });
   document.getElementById('grid-home').innerHTML = homes.map(peekCard).join('');
 
-  ['os','phone','tv'].forEach(g=>{
+  const osItems = P.filter(p=>p.g==='os');
+  const go = document.getElementById('grid-os'), gk = document.getElementById('grid-kernel');
+  if(go) go.innerHTML = osItems.filter(p=>p.sub !== 'kernel').map(downloadCard).join('');
+  if(gk) gk.innerHTML = osItems.filter(p=>p.sub === 'kernel').map(downloadCard).join('');
+
+  ['phone','tv'].forEach(g=>{
     document.getElementById('grid-' + g).innerHTML = P.filter(p=>p.g===g).map(downloadCard).join('');
   });
   document.getElementById('grid-online').innerHTML = P.filter(p=>p.g==='online').map(p=>
@@ -639,7 +665,7 @@ accel.addEventListener('click', ()=>{
 });
 
 /* ================== 同步 GitHub ================== */
-const CACHE_KEY = 'qd_rel_cache_v2', TTL = 21600000;
+const CACHE_KEY = 'qd_rel_cache_v3', TTL = 21600000;
 function loadCache(){
   try{
     const o = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');

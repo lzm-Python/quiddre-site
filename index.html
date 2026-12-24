@@ -230,7 +230,7 @@ img{display:block;max-width:100%}
     <div class="sec-head">
       <div>
         <h2>Quiddre OS</h2>
-        <p class="sub">三条线并行：VEK OS 是当前的 Debian 精简 live 主线；Quiddre OS 1.0 是 Mint 桌面与纯命令行两套镜像；QK 是 x86_64 上从零写的自研微内核，不用 Linux 一行代码。安卓侧另有 Old OS、TV OS、Tab OS、Watch，在手机端和电视平板标签页里。</p>
+        <p class="sub">四条线并行：VEK OS 是当前的 Debian 精简 live 主线；Quiddre OS 1.0 是 Mint 桌面与纯命令行两套镜像；QK 是 x86_64 上从零写的自研微内核；另有树莓派上的 Camera OS，走硬件这一侧。安卓侧另有 Old OS、TV OS、Tab OS、Watch，在手机端和电视平板标签页里。</p>
       </div>
       <span class="note">ISO · 写盘启动</span>
     </div>
@@ -280,6 +280,10 @@ img{display:block;max-width:100%}
     <div class="subhead" style="margin-top:38px"><span>QK 自研微内核</span><em>不基于 Linux</em></div>
     <p class="linux-note">和上面两条线不是一个东西：QK 是 x86_64 上从零写的微内核。0.2 已推进到第 21 批，跑通了多线程、APIC/IOAPIC、内存映射和自研文件系统 qfs，整张镜像 21 MB。</p>
     <div class="grid" id="grid-kernel"></div>
+
+    <div class="subhead" style="margin-top:38px"><span>树莓派相机系统</span><em>LVGL + libcamera</em></div>
+    <p class="linux-note">不在 PC 上跑的一条硬件线：树莓派裸机取景、拍照、相册，手机上打开网页就能把照片取走。目前只有源码，还没有镜像。</p>
+    <div class="grid" id="grid-camera"></div>
   </main>
 </div>
 
@@ -382,25 +386,29 @@ const P = [
      {label:'b20 内核 ELF', t:'qk-0.2-b20', file:'qk.elf', size:588432}],
    tagline:'b21'},
 
+  {g:'os', plat:'RASPBERRY PI', sub:'cam', repo:'quiddre-camera', tag:'', name:'Quiddre Camera OS',
+   desc:'树莓派上的自研相机系统。LVGL 画界面，libcamera 取流，拍照进相册，手机开网页就能下载。阶段一只有取景、拍照、相册、网页传图。',
+   assets:[], tagline:'源码'},
+
   /* ---------- 电脑端 ---------- */
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-video', tag:'v2.0.0', name:'Quiddre Video',
-   desc:'Windows 剪辑软件。C# WPF + FFmpeg，本地跑语音转字幕、静音删除、镜头切分、离线配音。2.0 上了 12 种转场、混合模式、定格与批量出片。',
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-video', tag:'v2.2.0', name:'Quiddre Video',
+   desc:'Windows 剪辑软件。C# WPF + FFmpeg，本地跑语音转字幕、静音删除、镜头切分、离线配音。2.x 上了 12 种转场、混合模式、定格与批量出片。',
    assets:[
-     {label:'64 位安装版', file:'QuiddreVideo-2.0.0-win-x64-setup.exe', size:20181504, main:1},
-     {label:'64 位绿色版', file:'QuiddreVideo-2.0.0-win-x64-green.zip', size:20147906, hint:'免安装'},
-     {label:'32 位安装版', file:'QuiddreVideo-2.0.0-win-x86-setup.exe', size:36538368},
-     {label:'32 位绿色版', file:'QuiddreVideo-2.0.0-win-x86-green.zip', size:36505051}],
+     {label:'64 位安装版', file:'QuiddreVideo-2.2.0-win-x64-setup.exe', size:19695104, main:1},
+     {label:'64 位绿色版', file:'QuiddreVideo-2.2.0-win-x64-green.zip', size:19663142, hint:'免安装'},
+     {label:'32 位安装版', file:'QuiddreVideo-2.2.0-win-x86-setup.exe', size:36590592},
+     {label:'32 位绿色版', file:'QuiddreVideo-2.2.0-win-x86-green.zip', size:36558937}],
    tagline:'剪辑'},
 
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-shield', tag:'v1.6', name:'Quiddre Shield',
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-shield', tag:'v1.7', name:'Quiddre Shield',
    desc:'磁盘清理、开机自启守卫、重复文件查重、微信记录搬到 D 盘、PATH 体检与修复。',
-   assets:[{label:'单文件 exe', file:'Quiddre-Shield-1.6.exe', size:236544, main:1, hint:'免安装'}],
+   assets:[{label:'单文件 exe', file:'Quiddre-Shield-1.7.exe', size:256512, main:1, hint:'免安装'}],
    tagline:'维护'},
 
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-unzip', tag:'v1.6.6', name:'Quiddre Unzip',
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-unzip', tag:'v1.7.2', name:'Quiddre Unzip',
    desc:'免安装解压工具，支持 50 多种格式，内置 APK 应用信息解析。',
-   assets:[{label:'单文件 exe', file:'Quiddre-Unzip-1.6.6.exe', size:51240569, main:1, hint:'免安装'},
-           {label:'用法说明', file:'USAGE.txt', size:5575}],
+   assets:[{label:'单文件 exe', file:'Quiddre-Unzip-1.7.2.exe', size:51270387, main:1, hint:'免安装'},
+           {label:'用法说明', file:'USAGE.txt', size:7556}],
    tagline:'工具'},
 
   {g:'desktop', plat:'WINDOWS', repo:'quiddre-flash', tag:'v1.0.0', name:'Quiddre Flash',
@@ -408,9 +416,9 @@ const P = [
    assets:[{label:'桌面版 exe', file:'QuiddreFlash-Desktop-1.0.0.exe', size:25900696, main:1, hint:'24.7 MB'}],
    tagline:'刷机'},
 
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-flash-native', tag:'v1.0.0', name:'Quiddre Flash 原生版',
-   desc:'同一套识别逻辑改成纯 C + Direct2D 自绘，体积只有桌面版的百分之一。',
-   assets:[{label:'单文件 exe', file:'QuiddreFlash.exe', size:277504, main:1, hint:'推荐'},
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-flash-native', tag:'v1.2.0', name:'Quiddre Flash 原生版',
+   desc:'同一套识别逻辑改成纯 C + Direct2D 自绘，体积只有桌面版的百分之一。1.2 又加了几种模式的判别。',
+   assets:[{label:'单文件 exe', file:'QuiddreFlash.exe', size:364544, main:1, hint:'推荐'},
            {label:'SHA256', file:'QuiddreFlash.exe.sha256', size:93}],
    tagline:'刷机'},
 
@@ -419,15 +427,14 @@ const P = [
    assets:[{label:'单文件 exe', file:'quiddreQIT.exe', size:727040, main:1, hint:'cmd 里跑'}],
    tagline:'命令行'},
 
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-officer', tag:'v1.7', name:'Quiddre Officer',
-   desc:'文档工作台，排版内核是自己写的：表格、内联图片、页眉页脚、分页从零做，.ppt 也能变长加字、拖动位置。',
-   assets:[{label:'安装版 exe', file:'QuiddreOfficer-1.7-Setup.exe', size:2378921, main:1},
-           {label:'免安装 zip', file:'QuiddreOfficer-1.7-windows-portable.zip', size:1257082}],
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-officer', tag:'v2.4', name:'Quiddre Officer',
+   desc:'文档工作台，排版内核自己写的：表格、内联图片、页眉页脚、分页从零做。2.4 把表格真正做进内核，.ppt 也能变长加字、拖位置。',
+   assets:[{label:'安装版 exe', file:'QuiddreOfficer-2.4-Setup.exe', size:2496873, main:1}],
    tagline:'文档'},
 
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-blc', tag:'v1.3.1', name:'B.L.',
-   desc:'一个 C99 写的小语言，带解释器与编译器两套后端，语言本体进到 0.4 支持十种写法。blc 除了 .bl 源码，还能直接吃 .c / .py / .js / .java。',
-   assets:[{label:'win64 zip', file:'BL-1.3.1-win64.zip', size:28175816, main:1}],
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-blc', tag:'v1.9.0', name:'B.L.',
+   desc:'一个 C99 写的小语言，带解释器与编译器两套后端。blc 除了 .bl 源码，还能直接吃 .c / .py / .js / .java；1.9 开始能直接出 arm64 程序。',
+   assets:[{label:'win64 zip', file:'BL-1.9.0-win64.zip', size:12593465, main:1, hint:'1.9.0'}],
    tagline:'语言'},
 
   {g:'desktop', plat:'WINDOWS', repo:'quiddre-codevideo', tag:'v1.0.0', name:'CodeVideo',
@@ -441,20 +448,20 @@ const P = [
    assets:[{label:'安装包 exe', file:'os-museum-1.0.0-win-setup.exe', size:81663736, main:1}],
    tagline:'博物馆'},
 
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-yuexue', tag:'v1.1.0', name:'粤学 YueXue',
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-yuexue', tag:'v1.6.5', name:'粤学 YueXue',
    desc:'粤拼声母韵母、九声六调、会话词汇。学粤语的桌面练习工具。',
-   assets:[{label:'安装包 exe', file:'YueXue-1.1.0-setup.exe', size:79639976, main:1},
-           {label:'源码 zip', file:'YueXue-1.1.0-source.zip', size:1028524}],
+   assets:[{label:'安装包 exe', file:'YueXue-1.6.5-setup.exe', size:79836181, main:1},
+           {label:'源码 zip', file:'YueXue-1.6.5-source.zip', size:1341812}],
    tagline:'语言'},
 
-  {g:'desktop', plat:'WINDOWS', repo:'agnes-update', tag:'pc-v5.0', name:'Agnes 工作台',
+  {g:'desktop', plat:'WINDOWS', repo:'agnes-update', tag:'pc-v5.1', name:'Agnes 工作台',
    desc:'AI 三件套：出图、出片、出剧本。电脑版额外带剪辑与去水印。',
    assets:[
-     {label:'安装版 exe', file:'AgnesWorkbench.Setup.5.0.0.exe', size:81724745, main:1},
-     {label:'绿色版 exe', file:'AgnesWorkbench.5.0.0.exe', size:81497000, hint:'免安装'},
-     {label:'安装版 32 位', file:'AgnesWorkbench.Setup.5.0.0-ia32.exe', size:63967465},
-     {label:'绿色版 32 位', file:'AgnesWorkbench.5.0.0-ia32.exe', size:63740223},
-     {label:'安装指导', file:'install-guide.txt', size:2120}],
+     {label:'安装版 exe', file:'AgnesWorkbench.Setup.5.1.0.exe', size:103439297, main:1},
+     {label:'绿色版 exe', file:'AgnesWorkbench.5.1.0.exe', size:103211542, hint:'免安装'},
+     {label:'安装版 32 位', file:'AgnesWorkbench.Setup.5.1.0-ia32.exe', size:63971801},
+     {label:'绿色版 32 位', file:'AgnesWorkbench.5.1.0-ia32.exe', size:63744576},
+     {label:'安装指导', file:'install-guide.txt', size:2093}],
    tagline:'AI'},
 
   {g:'desktop', plat:'WINDOWS', repo:'quiddre-music', tag:'', name:'Quiddre Music',
@@ -470,20 +477,25 @@ const P = [
    assets:[], tagline:'安卓运行'},
 
   /* ---------- Linux ---------- */
-  {g:'desktop', plat:'LINUX', repo:'quiddre-video', tag:'v2.0.0', name:'Quiddre Video · Linux',
-   desc:'同一个剪辑内核的 Linux 侧。完整版带 FFmpeg 解码，lite 版只留界面，体积一两百 KB。',
+  {g:'desktop', plat:'LINUX', repo:'quiddre-video', tag:'v2.2.0', name:'Quiddre Video · Linux',
+   desc:'同一个剪辑内核的 Linux 侧。完整版带 FFmpeg 解码，lite 版只留界面，体积一两 MB。',
    assets:[
-     {label:'deb 完整版', file:'QuiddreVideo-2.0.0-linux-x64.deb', size:24714860, main:1},
-     {label:'tar.gz 完整版', file:'QuiddreVideo-2.0.0-linux-x64.tar.gz', size:32332455},
-     {label:'deb lite', file:'QuiddreVideo-2.0.0-linux-x64-lite.deb', size:162812},
-     {label:'tar.gz lite', file:'QuiddreVideo-2.0.0-linux-x64-lite.tar.gz', size:196231}],
+     {label:'deb 完整版', file:'QuiddreVideo-2.2.0-linux-x64.deb', size:10681274, main:1},
+     {label:'tar.gz 完整版', file:'QuiddreVideo-2.2.0-linux-x64.tar.gz', size:12487532},
+     {label:'deb lite', file:'QuiddreVideo-2.2.0-linux-x64-lite.deb', size:1930154},
+     {label:'tar.gz lite', file:'QuiddreVideo-2.2.0-linux-x64-lite.tar.gz', size:2366571}],
    tagline:'剪辑'},
 
-  {g:'desktop', plat:'LINUX', repo:'quiddre-officer', tag:'v1.7', name:'Quiddre Officer · Linux',
+  {g:'desktop', plat:'LINUX', repo:'quiddre-officer', tag:'v2.4', name:'Quiddre Officer · Linux',
    desc:'同一个排版内核的 Linux 侧，deb 与 tar.gz 两种。',
-   assets:[{label:'deb 包', file:'quiddre-officer_1.7_amd64.deb', size:756918, main:1},
-           {label:'tar.gz', file:'QuiddreOfficer-1.7-linux-x86_64.tar.gz', size:992783}],
+   assets:[{label:'deb 包', file:'quiddre-officer_2.4_amd64.deb', size:817668, main:1},
+           {label:'tar.gz', file:'QuiddreOfficer-2.4-linux-x86_64.tar.gz', size:1095781}],
    tagline:'文档'},
+
+  {g:'desktop', plat:'LINUX', repo:'quiddre-blc', tag:'v1.9.1', name:'B.L. · Linux',
+   desc:'同一套编译器，Linux x64 版。1.9 起 blc 能直接出 arm64 程序，Termux 和树莓派上也能跑。',
+   assets:[{label:'linux-x64 tar.gz', file:'BL-1.9.1-linux-x64.tar.gz', size:11735792, main:1}],
+   tagline:'语言'},
 
   {g:'desktop', plat:'LINUX', repo:'quiddre-browser', tag:'v0.2.0', name:'Quiddre Browser',
    desc:'基于 Chromium 的浏览器外壳，为 Quiddre OS 做默认浏览器。标签进程隔离，无痕分区。',
@@ -491,16 +503,16 @@ const P = [
            {label:'AppImage', file:'QuiddreBrowser-0.2.0-x86_64.AppImage', size:125987382}],
    tagline:'浏览器'},
 
-  {g:'desktop', plat:'LINUX', repo:'agnes-update', tag:'pc-v5.0', name:'Agnes 工作台 · Linux',
+  {g:'desktop', plat:'LINUX', repo:'agnes-update', tag:'pc-v5.1', name:'Agnes 工作台 · Linux',
    desc:'同一个 Agnes 电脑版，Linux 侧打 deb 与 tar.gz 两种。',
-   assets:[{label:'deb 包', file:'agnes-workbench_5.0.0_amd64.deb', size:74900522, main:1},
-           {label:'tar.gz', file:'agnes-workbench-5.0.0.tar.gz', size:102455739}],
+   assets:[{label:'deb 包', file:'agnes-workbench_5.1.0_amd64.deb', size:74895246, main:1},
+           {label:'tar.gz', file:'agnes-workbench-5.1.0.tar.gz', size:102460787}],
    tagline:'AI'},
 
   /* ---------- 手机端 ---------- */
-  {g:'phone', plat:'ANDROID', repo:'agnes-update', tag:'v5.0', name:'Agnes 工作台',
+  {g:'phone', plat:'ANDROID', repo:'agnes-update', tag:'v5.1', name:'Agnes 工作台',
    desc:'手机上出图、出片、写分镜。内置多家模型引擎切换，风格库 60 种，带自动更新。',
-   assets:[{label:'APK', file:'AgnesVideo.apk', size:66606, main:1, hint:'5.0'}],
+   assets:[{label:'APK', file:'AgnesVideo.apk', size:70702, main:1, hint:'5.1'}],
    tagline:'AI'},
 
   {g:'phone', plat:'ANDROID', repo:'quiddre-old-os', tag:'v1.0.0', name:'Quiddre Old OS',
@@ -513,15 +525,15 @@ const P = [
    assets:[{label:'APK', file:'QuiddreGame-1.0.0.apk', size:33800, main:1, hint:'离线可玩'}],
    tagline:'游戏'},
 
-  {g:'phone', plat:'ANDROID', repo:'quiddre-watch', tag:'v1.2.0', name:'Quiddre Watch',
+  {g:'phone', plat:'ANDROID', repo:'quiddre-watch', tag:'v1.3.0', name:'Quiddre Watch',
    desc:'安卓手表 Web 系统外壳。界面按屏幕形状自动裁切与补边。',
-   assets:[{label:'APK', file:'QuiddreWatch-1.2.0.apk', size:25321, main:1}],
+   assets:[{label:'APK', file:'QuiddreWatch-1.3.0.apk', size:33513, main:1}],
    tagline:'手表'},
 
   /* ---------- 电视平板 ---------- */
-  {g:'tv', plat:'TV', repo:'quiddre-tv-os', tag:'v5.5.0', name:'Quiddre TV OS',
-   desc:'Apple TV 风格的电视桌面。遥控器方向键导航，自带壁纸面板与自动轮换，5.5 把整套界面重做了一遍。',
-   assets:[{label:'APK', file:'QuiddreTV-5.5.0.apk', size:15502888, main:1, hint:'电视盒子'}],
+  {g:'tv', plat:'TV', repo:'quiddre-tv-os', tag:'v6.0.0', name:'Quiddre TV OS',
+   desc:'Apple TV 风格的电视桌面。遥控器方向键导航，自带壁纸面板与自动轮换。6.0 又一次整体重做。',
+   assets:[{label:'APK', file:'QuiddreTV-6.0.0.apk', size:15747401, main:1, hint:'电视盒子'}],
    tagline:'TV'},
 
   {g:'tv', plat:'TV', repo:'quiddre-shop', tag:'v1.0.0', name:'QUIDDRE SHOP',
@@ -628,8 +640,10 @@ function render(){
 
   const osItems = P.filter(p=>p.g==='os');
   const go = document.getElementById('grid-os'), gk = document.getElementById('grid-kernel');
-  if(go) go.innerHTML = osItems.filter(p=>p.sub !== 'kernel').map(downloadCard).join('');
+  const gc = document.getElementById('grid-camera');
+  if(go) go.innerHTML = osItems.filter(p=>!p.sub).map(downloadCard).join('');
   if(gk) gk.innerHTML = osItems.filter(p=>p.sub === 'kernel').map(downloadCard).join('');
+  if(gc) gc.innerHTML = osItems.filter(p=>p.sub === 'cam').map(downloadCard).join('');
 
   ['phone','tv'].forEach(g=>{
     document.getElementById('grid-' + g).innerHTML = P.filter(p=>p.g===g).map(downloadCard).join('');
@@ -722,7 +736,7 @@ accel.addEventListener('click', ()=>{
 });
 
 /* ================== 同步 GitHub ================== */
-const CACHE_KEY = 'qd_rel_cache_v4', TTL = 21600000;
+const CACHE_KEY = 'qd_rel_cache_v5', TTL = 21600000;
 function loadCache(){
   try{
     const o = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');

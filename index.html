@@ -391,13 +391,13 @@ const P = [
    assets:[], tagline:'源码'},
 
   /* ---------- 电脑端 ---------- */
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-video', tag:'v2.2.0', name:'Quiddre Video',
-   desc:'Windows 剪辑软件。C# WPF + FFmpeg，本地跑语音转字幕、静音删除、镜头切分、离线配音。2.x 上了 12 种转场、混合模式、定格与批量出片。',
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-video', tag:'v2.4.9', name:'Quiddre Video',
+   desc:'Windows 剪辑软件。C# WPF + FFmpeg，本地跑语音转字幕、静音删除、镜头切分、离线配音。2.4 上了复合片段嵌套、同轨重叠斜纹带与一键排开。',
    assets:[
-     {label:'64 位安装版', file:'QuiddreVideo-2.2.0-win-x64-setup.exe', size:19695104, main:1},
-     {label:'64 位绿色版', file:'QuiddreVideo-2.2.0-win-x64-green.zip', size:19663142, hint:'免安装'},
-     {label:'32 位安装版', file:'QuiddreVideo-2.2.0-win-x86-setup.exe', size:36590592},
-     {label:'32 位绿色版', file:'QuiddreVideo-2.2.0-win-x86-green.zip', size:36558937}],
+     {label:'64 位安装版', file:'QuiddreVideo-2.4.9-win-x64-setup.exe', size:19712000, main:1},
+     {label:'64 位绿色版', file:'QuiddreVideo-2.4.9-win-x64-green.zip', size:19679287, hint:'免安装'},
+     {label:'32 位安装版', file:'QuiddreVideo-2.4.9-win-x86-setup.exe', size:36611584},
+     {label:'32 位绿色版', file:'QuiddreVideo-2.4.9-win-x86-green.zip', size:36578804}],
    tagline:'剪辑'},
 
   {g:'desktop', plat:'WINDOWS', repo:'quiddre-shield', tag:'v1.7', name:'Quiddre Shield',
@@ -477,13 +477,13 @@ const P = [
    assets:[], tagline:'安卓运行'},
 
   /* ---------- Linux ---------- */
-  {g:'desktop', plat:'LINUX', repo:'quiddre-video', tag:'v2.2.0', name:'Quiddre Video · Linux',
-   desc:'同一个剪辑内核的 Linux 侧。完整版带 FFmpeg 解码，lite 版只留界面，体积一两 MB。',
+  {g:'desktop', plat:'LINUX', repo:'quiddre-video', tag:'v2.4.9', name:'Quiddre Video · Linux',
+   desc:'同一个剪辑内核的 Linux 侧。完整版带 FFmpeg 解码与 Whisper 运行库，lite 版用系统 ffmpeg，几百 KB。',
    assets:[
-     {label:'deb 完整版', file:'QuiddreVideo-2.2.0-linux-x64.deb', size:10681274, main:1},
-     {label:'tar.gz 完整版', file:'QuiddreVideo-2.2.0-linux-x64.tar.gz', size:12487532},
-     {label:'deb lite', file:'QuiddreVideo-2.2.0-linux-x64-lite.deb', size:1930154},
-     {label:'tar.gz lite', file:'QuiddreVideo-2.2.0-linux-x64-lite.tar.gz', size:2366571}],
+     {label:'deb 完整版', file:'QuiddreVideo-2.4.9-linux-x64.deb', size:9439124, main:1},
+     {label:'tar.gz 完整版', file:'QuiddreVideo-2.4.9-linux-x64.tar.gz', size:10925062},
+     {label:'deb lite', file:'QuiddreVideo-2.4.9-linux-x64-lite.deb', size:247960},
+     {label:'tar.gz lite', file:'QuiddreVideo-2.4.9-linux-x64-lite.tar.gz', size:280579}],
    tagline:'剪辑'},
 
   {g:'desktop', plat:'LINUX', repo:'quiddre-officer', tag:'v2.4', name:'Quiddre Officer · Linux',
@@ -801,3 +801,4 @@ sync();
 </script>
 </body>
 </html>
+

@@ -391,13 +391,13 @@ const P = [
    assets:[], tagline:'源码'},
 
   /* ---------- 电脑端 ---------- */
-  {g:'desktop', plat:'WINDOWS', repo:'quiddre-video', tag:'v2.5.2', name:'Quiddre Video',
-   desc:'Windows 剪辑软件。C# WPF + FFmpeg，本地跑语音转字幕、静音删除、镜头切分、离线配音。2.5 上了 12 种转场、混合模式、定格与批量出片。',
+  {g:'desktop', plat:'WINDOWS', repo:'quiddre-video', tag:'v2.5.3', name:'Quiddre Video',
+   desc:'Windows 剪辑软件。C# WPF + FFmpeg，本地跑语音转字幕、静音删除、镜头切分、离线配音。2.5 上了 12 种转场、混合模式、定格与批量出片；2.5.3 修了设码率就导出失败的问题。',
    assets:[
-     {label:'64 位安装版', file:'QuiddreVideo-2.5.2-win-x64-setup.exe', size:19733504, main:1},
-     {label:'64 位绿色版', file:'QuiddreVideo-2.5.2-win-x64-green.zip', size:19700863, hint:'免安装'},
-     {label:'32 位安装版', file:'QuiddreVideo-2.5.2-win-x86-setup.exe', size:36633088},
-     {label:'32 位绿色版', file:'QuiddreVideo-2.5.2-win-x86-green.zip', size:36600373}],
+     {label:'64 位安装版', file:'QuiddreVideo-2.5.3-win-x64-setup.exe', size:19734016, main:1},
+     {label:'64 位绿色版', file:'QuiddreVideo-2.5.3-win-x64-green.zip', size:19701531, hint:'免安装'},
+     {label:'32 位安装版', file:'QuiddreVideo-2.5.3-win-x86-setup.exe', size:36633600},
+     {label:'32 位绿色版', file:'QuiddreVideo-2.5.3-win-x86-green.zip', size:36601050}],
    tagline:'剪辑'},
 
   {g:'desktop', plat:'WINDOWS', repo:'quiddre-shield', tag:'v2.0', name:'Quiddre Shield',
@@ -479,13 +479,14 @@ const P = [
    assets:[], tagline:'安卓运行'},
 
   /* ---------- Linux ---------- */
-  {g:'desktop', plat:'LINUX', repo:'quiddre-video', tag:'v2.5.2', name:'Quiddre Video · Linux',
-   desc:'同一个剪辑内核的 Linux 侧。完整版带 FFmpeg 解码，lite 版只留界面，体积两三百 KB。',
+  {g:'desktop', plat:'LINUX', repo:'quiddre-video', tag:'v2.5.3', name:'Quiddre Video · Linux',
+   desc:'同一个剪辑内核的 Linux 侧。2.5.3 装上就有应用菜单项、图标和 .qvd 文件关联，双击工程直接进编辑器；带 AppImage，免安装双击即跑。Flatpak / Snap / 深度 / 麒麟的上架材料已备齐。',
    assets:[
-     {label:'deb 完整版', file:'QuiddreVideo-2.5.2-linux-x64.deb', size:9455274, main:1},
-     {label:'tar.gz 完整版', file:'QuiddreVideo-2.5.2-linux-x64.tar.gz', size:10943925},
-     {label:'deb lite', file:'QuiddreVideo-2.5.2-linux-x64-lite.deb', size:264378},
-     {label:'tar.gz lite', file:'QuiddreVideo-2.5.2-linux-x64-lite.tar.gz', size:301052}],
+     {label:'deb（自带 .NET 8）', file:'QuiddreVideo-2.5.3-linux-x64.deb', size:26631452, main:1},
+     {label:'AppImage 免安装', file:'QuiddreVideo-2.5.3-linux-x86_64.AppImage', size:34155000, hint:'双击即跑'},
+     {label:'tar.gz 完整版', file:'QuiddreVideo-2.5.3-linux-x64.tar.gz', size:33006749},
+     {label:'deb lite', file:'QuiddreVideo-2.5.3-linux-x64-lite.deb', size:317466},
+     {label:'tar.gz lite', file:'QuiddreVideo-2.5.3-linux-x64-lite.tar.gz', size:347564}],
    tagline:'剪辑'},
 
   {g:'desktop', plat:'LINUX', repo:'quiddre-officer', tag:'v4.6', name:'Quiddre Officer · Linux',
